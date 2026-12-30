@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="DARK SHADOW CLOUD — your gaming library.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>DARK SHADOW CLOUD</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090711;--panel:#151020;--purple:#a855f7;--violet:#7c3aed;--muted:#b9aecb}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a1760 0%,var(--bg) 55%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    header{padding:26px 20px 18px;text-align:center} .mark{width:68px;height:68px;border:1px solid #a855f7;border-radius:22px;display:grid;place-items:center;margin:0 auto 14px;background:linear-gradient(145deg,#32104f,#100b1d);box-shadow:0 0 35px #8b5cf655;font-size:30px}
+    h1{font-size:clamp(25px,6vw,38px);letter-spacing:2px;margin:0} .sub{color:var(--muted);margin:8px 0 0;font-size:14px}
+    main{max-width:900px;margin:auto;padding:10px 18px 36px}.hero{background:linear-gradient(120deg,#241139,#151020);border:1px solid #553078;border-radius:22px;padding:20px;margin:12px 0 22px}
+    .hero h2{margin:0 0 7px;font-size:20px}.hero p{color:var(--muted);margin:0;line-height:1.5;font-size:14px}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 2px 12px} h3{margin:0;font-size:17px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+    .game{min-height:112px;text-decoration:none;color:white;background:var(--panel);border:1px solid #342344;border-radius:17px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:.15s}
+    .game:active{transform:scale(.98);border-color:var(--purple)} .emoji{font-size:26px}.game strong{font-size:14px}.game small{color:var(--muted);font-size:11px;margin-top:5px}
+    button{border:1px solid #a855f7;background:#7c3aed;color:white;border-radius:13px;padding:11px 15px;font-weight:650;font-size:13px}
+    .install{display:none}.note{font-size:12px;line-height:1.5;color:#a99dbb;margin:18px 3px 0}
+    footer{text-align:center;color:#756985;font-size:11px;padding:16px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true">◈</div>
+  <h1>DARK SHADOW CLOUD</h1>
+  <p class="sub">YOUR GAME LIBRARY · BLACK + PURPLE EDITION</p>
+</header>
+<main>
+  <section class="hero">
+    <h2>Welcome, dark_shadow.</h2>
+    <p>Your gaming hub is ready. Choose a game to open its official website. Cloud streaming is not connected yet — this first version is the app interface.</p>
+  </section>
+  <div class="bar"><h3>My game library</h3><button id="installBtn" class="install">Install app</button></div>
+  <section class="grid" aria-label="Game library">
+    <a class="game" href="https://genshin.hoyoverse.com/" target="_blank" rel="noopener"><span class="emoji">✨</span><span><strong>Genshin Impact</strong><small>Official website ↗</small></span></a>
+    <a class="game" href="https://www.arknights.global/" target="_blank" rel="noopener"><span class="emoji">🛡️</span><span><strong>Arknights</strong><small>Official website ↗</small></span></a>
+    <a class="game" href="https://endfield.gryphline.com/" target="_blank" rel="noopener"><span class="emoji">⚙️</span><span><strong>Arknights: Endfield</strong><small>Official website ↗</small></span></a>
+    <a class="game" href="https://zenless.hoyoverse.com/" target="_blank" rel="noopener"><span class="emoji">🌃</span><span><strong>Zenless Zone Zero</strong><small>Official website ↗</small></span></a>
+    <a class="game" href="https://hsr.hoyoverse.com/" target="_blank" rel="noopener"><span class="emoji">🚄</span><span><strong>Honkai: Star Rail</strong><small>Official website ↗</small></span></a>
+    <a class="game" href="https://wutheringwaves.kurogames.com/" target="_blank" rel="noopener"><span class="emoji">🌊</span><span><strong>Wuthering Waves</strong><small>Official website ↗</small></span></a>
+    <a class="game" href="https://nte.perfectworld.com/" target="_blank" rel="noopener"><span class="emoji">🌙</span><span><strong>Neverness to Everness</strong><small>Official website ↗</small></span></a>
+  </section>
+  <p class="note">This is a starter PWA package. To install it from Chrome, the files must first be published on an HTTPS website. The Install button appears when the browser supports installation. This app does not host or stream the games.</p>
+</main>
+<footer>© DARK SHADOW CLOUD · VERSION 1.0</footer>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  }
+  let deferredPrompt;
+  const installBtn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault(); deferredPrompt = event; installBtn.style.display = "inline-block";
+  });
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.style.display = "none";
+  });
+</script>
+</body>
+</html>
